@@ -1,0 +1,16 @@
+subprojects {
+    apply plugin: 'java-library'
+
+    version = '0.1.0'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(jdkVersion as int)
+        }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = javaRelease as int
+    }
+}

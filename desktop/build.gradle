@@ -1,0 +1,37 @@
+apply plugin: 'application'
+
+def assetsDir = rootProject.file('assets')
+
+// Packs the assets into the jar
+sourceSets.main.resources.srcDir assetsDir
+
+dependencies {
+    implementation project(':core')
+    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+}
+
+application {
+    mainClass = 'com.dungeongen.desktop.DesktopLauncher'
+}
+
+tasks.named('run') {
+    workingDir = assetsDir
+}
+
+// Builds a single runnable jar: desktop/build/libs/DungeonGen-<version>.jar
+tasks.register('dist', Jar) {
+    group = 'distribution'
+    description = 'Builds a runnable jar containing the game and all its dependencies.'
+    archiveBaseName = 'DungeonGen'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes 'Main-Class': application.mainClass
+    }
+    from sourceSets.main.output
+    dependsOn configurations.runtimeClasspath
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', '**/module-info.class'
+}
