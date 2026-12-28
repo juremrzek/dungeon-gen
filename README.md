@@ -6,7 +6,7 @@ A libGDX desktop game.
 - `desktop/` - desktop launcher (LWJGL3)
 - `assets/` - images, sounds, fonts; load with `Gdx.files.internal("...")`
 
-Requires JDK 23. To use another JDK, change `jdkVersion` in `gradle.properties`.
+Requires JDK 21. To use another JDK, change `jdkVersion` in `gradle.properties`.
 
 | Command | Result |
 | --- | --- |
